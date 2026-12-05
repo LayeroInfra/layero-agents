@@ -160,7 +160,7 @@ phishing. They fall under section 4.2 of the Terms and the complaint page
 
 | Confidence | When | Decision |
 |---|---|---|
-| Confirmed | F1 or F6 signs; a match with a known campaign; the address is flagged by Google Safe Browsing / Web Risk or by Yandex; a confirmed complaint | the site is disabled **immediately**, without prior notice (Terms 4.4); the owner is notified with the reason |
+| Confirmed | F1 or F6 signs; a match with a known campaign; the address is flagged by Google Safe Browsing or by Yandex; a confirmed complaint | the site is disabled **immediately**, without prior notice (Terms 4.4); the owner is notified with the reason |
 | Probable | F2–F5 signs without direct collection of another service's credentials; several signs with a plausible honest explanation | a moderator reviews it: within a day for phishing, up to three business days otherwise |
 | Needs a fix | a formal issue: undisclosed brand relationship, unclear redirect, unlabelled download | the owner is asked to fix it within **48 hours**, otherwise the site is disabled |
 
