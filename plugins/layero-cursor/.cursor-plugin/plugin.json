@@ -1,8 +1,8 @@
 {
   "name": "layero",
   "displayName": "Layero",
-  "version": "2.7.0",
-  "description": "Deploy and operate sites on Layero — hosting with build servers in Russia: domains, env, Data API.",
+  "version": "2.7.1",
+  "description": "Deploy and operate sites and apps — backends, bots, workers — on Layero, hosting in Russia.",
   "author": {
     "name": "Layero",
     "url": "https://layero.ru"

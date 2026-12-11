@@ -1,5 +1,5 @@
 ---
-description: "Deploying to Layero and operating sites hosted there: CLI JSON events, MCP tools, layero.json, git providers"
+description: "Deploying to Layero and operating sites and apps (backends, bots, workers) hosted there: CLI JSON events, MCP tools, layero.json, git providers"
 globs: package.json, vite.config.*, next.config.*, astro.config.*, nuxt.config.*, svelte.config.*, layero.json, **/.layero/project.json
 alwaysApply: false
 ---

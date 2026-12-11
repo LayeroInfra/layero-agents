@@ -19,7 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-VERSION = "2.7.0"
+VERSION = "2.7.1"
 MCP_NAME = "layero"
 OWNER = {"name": "Layero", "url": "https://layero.ru"}
 HOMEPAGE = "https://docs.layero.ru/agents/"
@@ -27,20 +27,21 @@ REPOSITORY = "https://github.com/LayeroInfra/layero-agents"
 KEYWORDS = ["deploy", "deployment", "hosting", "static-site", "ssr", "russia", "mcp", "data-api"]
 
 DESCRIPTION_RU = (
-    "Деплой и эксплуатация сайтов на Layero — хостинге с серверами сборки в России: "
-    "деплои, домены, переменные окружения, Data API. Навык и MCP-сервер."
+    "Деплой и эксплуатация сайтов и приложений на Layero — хостинге с серверами сборки в России: "
+    "бэкенды, боты и воркеры (засыпают при простое или «Всегда включено»), свой Dockerfile, "
+    "домены, переменные окружения, Data API. Навык и MCP-сервер."
 )
 DESCRIPTION_EN = (
-    "Deploy and operate sites on Layero — hosting with build servers in Russia: "
-    "domains, env, Data API."
+    "Deploy and operate sites and apps — backends, bots, workers — on Layero, hosting in Russia."
 )
 MARKETPLACE_DESCRIPTION_RU = (
     "Официальный маркетплейс Layero. Layero — платформа хостинга и деплоя с серверами "
-    "сборки в России: репозиторий или папка → сайт, домены, превью-ветки, Data API."
+    "сборки в России: репозиторий или папка → сайт или приложение (бэкенд, бот, воркер), домены, "
+    "превью-ветки, Data API."
 )
 MARKETPLACE_DESCRIPTION_EN = (
-    "Official Layero marketplace: deploy and operate sites on hosting with build "
-    "servers in Russia, straight from the editor."
+    "Official Layero marketplace: deploy and operate sites and apps (backends, bots, "
+    "workers) on hosting with build servers in Russia, straight from the editor."
 )
 TOKEN_HEADER_DESCRIPTION = (
     "Layero token for CI and headless clients, issued at https://app.layero.ru/settings/cli "
@@ -86,7 +87,7 @@ TOOL_TITLES = {
 }
 
 CURSOR_RULE_FRONTMATTER = """---
-description: "Deploying to Layero and operating sites hosted there: CLI JSON events, MCP tools, layero.json, git providers"
+description: "Deploying to Layero and operating sites and apps (backends, bots, workers) hosted there: CLI JSON events, MCP tools, layero.json, git providers"
 globs: package.json, vite.config.*, next.config.*, astro.config.*, nuxt.config.*, svelte.config.*, layero.json, **/.layero/project.json
 alwaysApply: false
 ---

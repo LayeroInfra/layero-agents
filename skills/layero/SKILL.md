@@ -1,6 +1,6 @@
 ---
 name: layero
-description: Deploy, publish or ship a site to Layero and operate it afterwards — hosting with build servers in Russia. Use when the user asks to deploy/publish/ship and mentions Layero, when the directory contains .layero/project.json or layero.json, when asked to configure a Layero build (layero.json), or for any question about a site hosted on Layero (status, logs, rollback, domains, env, analytics, Data API).
+description: Deploy, publish or ship a site or an app to Layero and operate it afterwards — static sites, backend APIs, Telegram bots, queue workers, schedulers, your own Dockerfile; hosting with build servers in Russia. Use when the user asks to deploy/publish/ship/host and mentions Layero, when the directory contains .layero/project.json or layero.json, when asked to configure a Layero build (layero.json) or to keep an app running 24/7 on Layero, or for any question about a site or app hosted on Layero (status, logs, rollback, domains, env, resources, always-on, analytics, Data API).
 ---
 
 # Layero

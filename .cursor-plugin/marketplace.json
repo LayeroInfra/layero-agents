@@ -5,14 +5,14 @@
     "url": "https://layero.ru"
   },
   "metadata": {
-    "description": "Official Layero marketplace: deploy and operate sites on hosting with build servers in Russia, straight from the editor.",
-    "version": "2.7.0"
+    "description": "Official Layero marketplace: deploy and operate sites and apps (backends, bots, workers) on hosting with build servers in Russia, straight from the editor.",
+    "version": "2.7.1"
   },
   "plugins": [
     {
       "name": "layero",
       "source": "./plugins/layero-cursor",
-      "description": "Deploy and operate sites on Layero — hosting with build servers in Russia: domains, env, Data API."
+      "description": "Deploy and operate sites and apps — backends, bots, workers — on Layero, hosting in Russia."
     }
   ]
 }
