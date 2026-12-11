@@ -4,7 +4,9 @@
 
 > **Layero** — платформа хостинга и деплоя с серверами сборки в России.
 > Репозиторий или папка с кодом → сайт на `<проект>.layero.app`; кастомные
-> домены, превью-ветки, runtime-приложения, базы Postgres с Data API.
+> домены, превью-ветки, приложения с сервером (засыпают при простое или
+> работают в режиме «Всегда включено» — боты, воркеры, планировщики), базы
+> Postgres с Data API.
 
 🌐 Сайт: <https://layero.ru> · 📚 Документация: <https://docs.layero.ru/agents/> · 📦 npm: <https://www.npmjs.com/package/layero>
 
@@ -160,8 +162,9 @@ GitHub (видны публичным репозиториям).
 
 **Layero** is a hosting and deployment platform whose build servers sit
 inside Russia: connect a repository or ship a directory, get a site at
-`<project>.layero.app`, plus custom domains, branch previews, runtime apps
-and Postgres databases with a Data API.
+`<project>.layero.app`, plus custom domains, branch previews, apps with a
+server (they sleep when idle or run in the Always On mode — bots, workers,
+schedulers) and Postgres databases with a Data API.
 
 This repository is the **canonical source** for how AI agents work with
 Layero: one skill (`skills/layero`), one MCP connection spec (`mcp.json`) and

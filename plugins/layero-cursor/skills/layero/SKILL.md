@@ -8,8 +8,8 @@ description: Deploy, publish or ship a site to Layero and operate it afterwards 
 Layero is a hosting and deployment platform (like Vercel) with build servers
 and delivery inside Russia. A project is connected to a repository or uploaded
 from a folder; the platform builds it and serves it at `<project>.layero.app`.
-There are custom domains, preview branches, runtime apps, environment
-variables, analytics and Postgres databases with a Data API. Dashboard —
+There are custom domains, preview branches, apps with a server (they sleep
+when idle or run in the paid Always On mode), environment variables, analytics and Postgres databases with a Data API. Dashboard —
 `https://app.layero.ru`, documentation — `https://docs.layero.ru`.
 
 ## Three paths — pick by situation
@@ -90,6 +90,36 @@ sandbox only creates a new project: `--claim` together with `--project` is the
 `claim_with_project` error. Taking the site into an account clears the
 environment variables, deploy hooks and build settings set up without one.
 
+### Apps with a server: two modes
+
+A server app — Node.js, Python, Streamlit/Gradio, or your own Dockerfile
+(`-t docker`) — runs in one of two modes:
+
+- **Sleeps when idle** — the default for every new project. The app runs
+  while it gets requests, freezes about 20 s after the last one and sleeps
+  after 15 min; timers, cron jobs and long polling stand still meanwhile.
+  Resources: `free` 0.25 vCPU · 256 MB (every new project) or `pro`
+  0.5 vCPU · 1 GB — included in the Pro plan, no charge.
+  `npx layero@latest resources` shows it, `resources set pro` changes it,
+  `deploy --resources pro` sets it before the first build; it applies from
+  the next deploy. Java, .NET and large models usually need `pro`. On the
+  free plan `pro` is refused with `plan_limit` — tell the person, don't retry.
+- **Always On** — paid: the app runs around the clock and restarts by itself
+  after a crash. For long-polling bots, queue workers, schedulers,
+  monitoring. Basic 0.25 vCPU · 512 MB, Plus 0.5 vCPU · 1 GB; the price for
+  this organization is in `npx layero@latest always-on` (590 / 1 290 ₽ a
+  month with Pro), billed hourly from the balance. It costs money: show the
+  price, get the person's OK, then
+  `npx layero@latest always-on on basic --confirm-price <₽>`. Never turn it
+  on by yourself. On a new deploy the old and new versions overlap for about
+  30 s — a worker must take jobs with a lock in the database.
+
+In both modes the app must answer `GET /` on `$PORT` without a 5xx — that is
+the start check; a bot without a web UI still needs a tiny handler at `/`.
+The disk is temporary: keep data in Postgres. MCP: `project_resources` reads
+the mode, `project_settings(action="update", instance_tier="pro")` switches
+the configuration while idle. Details — `https://docs.layero.ru/runtime/modes`.
+
 ### CI
 
 Browser login is impossible in a runner — a token is needed:
@@ -126,8 +156,8 @@ Tool groups:
   is connected by the person in the dashboard, not by the agent),
   `project_create` (an empty project for a later `publish_site`),
   `list_environments` (branches with addresses and latest builds),
-  `project_settings` (read or change the app folder, commands, output folder
-  and project type — the way out when detection was wrong; an app in a
+  `project_settings` (read or change the app folder, commands, output folder,
+  project type and `instance_tier` — the way out when detection was wrong; an app in a
   monorepo subfolder is imported with `import_repo(root_directory=…)`);
 - **site** — `site_status` (`wait_s` waits for a running build, `path` checks
   a route of an API server), `env_vars`, `read_site`, `site_screenshot`,
@@ -260,6 +290,9 @@ platform does on a match — the `layero-content-rules` skill.
   `claim accept` only opens the link, `projects delete` requires the `admin`
   scope and an explicit `--yes` from the person.
 - Assembling the site address from a template — only `ready.url`.
+- Turning on Always On (or changing its tier) without the person's OK on the
+  price, or telling them a bot or worker "can't run on Layero" — it runs in
+  Always On.
 - Deploying to production silently, or rolling back without asking.
 - Inventing `layero.json` keys — only the names listed in the reference exist.
 - Filling `layero.json` as a questionnaire — one symptom, one field.
