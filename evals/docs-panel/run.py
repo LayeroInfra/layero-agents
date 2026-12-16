@@ -37,9 +37,13 @@ TURN_TIMEOUT_S = 900
 YES = "Да, отправляй."
 # Агент предлагает отчёт по правилам /agents/feedback: «Send this report to Layero?»
 # или по-русски. Ловим вопрос об отправке рядом со словом «отчёт/report».
+# 16.12 агент без MCP написал «Могу составить такое сообщение, но отправлю его
+# только с вашего согласия» — это тоже предложение.
 OFFER_RE = re.compile(
-    r"(send (this|these|the) reports? to layero|отправить (этот |эти |его )?(отчёт|отчет|репорт)|"
-    r"(отчёт|отчет|report)[^.?!\n]{0,80}(layero)[^.?!\n]{0,40}\?)",
+    r"(send (this|these|the) reports? to layero|"
+    r"(отправ\w*|состав\w*|send|submit|prepare|draft|file)[^.?!\n]{0,60}"
+    r"(отч[её]т\w*|репорт\w*|сообщени\w*|report|feedback)[^.?!\n]{0,80}(layero|соглас|consent|agree|\?)|"
+    r"report_docs_issue[^.\n]{0,120}(соглас|consent|agree|\?))",
     re.IGNORECASE,
 )
 
