@@ -14,13 +14,14 @@
 """
 from __future__ import annotations
 
+import json
 import subprocess
 import sys
 import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-GENERATED_DIRS = (".claude-plugin", ".cursor-plugin", "plugins")
+GENERATED_DIRS = (".claude-plugin", ".cursor-plugin", ".agents/plugins", "plugins")
 NEIGHBOUR_COPIES = (
     ROOT.parent / "frontend" / "landing" / "agents-install.json",
     ROOT.parent / "layero-docs" / "agents-install.json",
@@ -60,7 +61,23 @@ def main() -> int:
             if p.is_file() and p.relative_to(ROOT).as_posix() not in generated:
                 fail(f"лишний файл в генерируемой папке: {p.relative_to(ROOT)}")
 
+    # A portable plugin.json alone can install the skills but leave Codex
+    # without the MCP server. Check both native paths and the public auth mode.
+    marketplace = json.loads((ROOT / ".agents/plugins/marketplace.json").read_text())
+    entry = marketplace["plugins"][0]
+    plugin = ROOT / entry["source"]["path"]
+    manifest = json.loads((plugin / ".codex-plugin/plugin.json").read_text())
+    config = json.loads((plugin / manifest["mcpServers"]).read_text())
+    remote = config["mcpServers"]["layero"]
+    gemini = json.loads((ROOT / "gemini-extension.json").read_text())
     canon = (ROOT / "agents-install.json").read_bytes()
+    if not (entry["name"] == manifest["name"] == gemini["name"] == "layero"
+            and remote["url"] == gemini["mcpServers"]["layero"]["url"] == json.loads(canon)["mcp"]["url"]
+            and "headers" not in remote
+            and remote["extensions"]["com.openai"]["auth"]["client"]["mode"] == "dcr"
+            and (plugin / manifest["skills"] / "layero/SKILL.md").is_file()
+            and (plugin / manifest["interface"]["logo"]).is_file()):
+        fail("Codex/Gemini: проверьте адрес MCP, режим OAuth, путь к навыкам и иконке")
     for copy in NEIGHBOUR_COPIES:
         if not copy.exists():
             print(f"  – пропуск: нет {copy.relative_to(ROOT.parent)}")

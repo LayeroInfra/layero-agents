@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "layero": {
+      "url": "https://mcp.layero.ru/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "mixed",
+            "authorizationUrl": "https://app.layero.ru/oauth/authorize",
+            "tokenUrl": "https://api.layero.ru/oauth/token",
+            "registrationUrl": "https://api.layero.ru/oauth/register",
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}

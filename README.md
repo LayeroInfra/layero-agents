@@ -12,7 +12,7 @@
 Этот репозиторий — **канон** того, как AI-агенты работают с Layero: один
 навык (`skills/layero`), одно описание подключения MCP (`mcp.json`) и одна
 таблица команд установки (`agents-install.json`). Всё остальное — плагины
-для Claude Code и Cursor, запись в реестре MCP, блок установки ниже —
+для Claude Code, Cursor и Codex, расширение Gemini CLI, запись в реестре MCP, блок установки ниже —
 генерируется из канона скриптом и сверяется гейтом.
 
 ## Установка
@@ -28,6 +28,7 @@ MCP: `https://mcp.layero.ru/mcp` (сервер `layero`, транспорт http
 | **Claude Code** | `claude plugin marketplace add LayeroInfra/layero-agents && claude plugin install layero@layero` |
 | **Cursor** | `npx -y add-mcp https://mcp.layero.ru/mcp` · [одной кнопкой](https://cursor.com/en/install-mcp?name=layero&config=eyJ1cmwiOiJodHRwczovL21jcC5sYXllcm8ucnUvbWNwIn0%3D) |
 | **Codex CLI** | `codex mcp add layero --url https://mcp.layero.ru/mcp` |
+| **VS Code** | [Подключить MCP](https://vscode.dev/redirect?url=vscode%3Amcp%2Finstall%3F%257B%2522name%2522%253A%2522layero%2522%252C%2522type%2522%253A%2522http%2522%252C%2522url%2522%253A%2522https%253A%252F%252Fmcp.layero.ru%252Fmcp%2522%257D) |
 
 CI и бездисплейные среды — токен в `LAYERO_TOKEN`:
 
@@ -35,6 +36,14 @@ CI и бездисплейные среды — токен в `LAYERO_TOKEN`:
 LAYERO_TOKEN=… npx layero@latest deploy --project <slug> --json --yes
 ```
 <!-- install:end -->
+
+**Codex.** Если хотите установить MCP и навыки вместе, добавьте каталог
+Layero вместо отдельной настройки сервера.
+
+```bash
+codex plugin marketplace add LayeroInfra/layero-agents
+codex plugin add layero@layero
+```
 
 **Gemini CLI.** Команда `gemini extensions install https://github.com/LayeroInfra/layero-agents`
 устанавливает расширение с MCP и навыками. Если вы уже настроили MCP вручную,
@@ -89,6 +98,8 @@ check-surfaces.py                 — гейт: сгенерированное =
 plugins/layero/                   — плагин Claude Code: .mcp.json + навык (генерируется)
 .cursor-plugin/marketplace.json   — маркетплейс Cursor                (генерируется)
 plugins/layero-cursor/            — плагин Cursor: mcp.json, правило, навык, логотип (генерируется)
+.agents/plugins/marketplace.json  — собственный каталог для Codex (генерируется)
+plugins/layero-openai/            — плагин Codex с OAuth и навыками (генерируется)
 gemini-extension.json             — расширение Gemini CLI (генерируется)
 server.json                       — запись в реестре MCP как ru.layero/layero (генерируется)
 .mcp.json                         — подключение из корня для Claude Code (генерируется)
@@ -156,6 +167,8 @@ GitHub (видны публичным репозиториям).
 | Официальный реестр MCP | `ru.layero/layero` — https://registry.modelcontextprotocol.io/v0.1/servers?search=ru.layero | `mcp-publisher publish` из `mcp/` (бамп версии обязателен) |
 | Claude Code marketplace | `claude plugin marketplace add LayeroInfra/layero-agents` → `layero@layero` | из этого репозитория |
 | Cursor marketplace | `.cursor-plugin/marketplace.json` этого репозитория | из этого репозитория |
+| Codex | [Каталог Layero](./.agents/plugins/marketplace.json) | Из этого репозитория |
+| Agent-Skills.md | [Layero](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero) · [Правила](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero-content-rules) | Из папки skills |
 | Gemini CLI | [Расширение](./gemini-extension.json) | Из корня репозитория |
 | skills.sh | https://skills.sh/LayeroInfra/layero-agents | из этого репозитория |
 | Smithery | Карточка `borisowvalia/layero` временно недоступна | Проверить адрес в кабинете перед обновлением |
@@ -176,10 +189,16 @@ and Data API for persistent data.
 This repository is the **canonical source** for how AI agents work with
 Layero: one skill (`skills/layero`), one MCP connection spec (`mcp.json`) and
 one table of install commands (`agents-install.json`). Everything else — the
-Claude Code and Cursor plugins, the MCP registry record, the install block
+Claude Code, Cursor and Codex plugins, Gemini CLI extension, MCP registry record, the install block
 above — is generated from the canon and checked by a gate.
 
 ### Install
+
+For Codex, install the plugin from the Layero marketplace instead of adding
+the MCP server separately. Run `codex plugin marketplace add LayeroInfra/layero-agents`
+and then `codex plugin add layero@layero`.
+
+For VS Code, use the install link in the table above. Review the endpoint before adding the server.
 
 For Gemini CLI, run `gemini extensions install https://github.com/LayeroInfra/layero-agents`.
 Run `gemini mcp list` to check the connection. Skip the separate MCP setup

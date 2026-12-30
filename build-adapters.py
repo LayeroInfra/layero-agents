@@ -15,6 +15,7 @@ import argparse
 import json
 import re
 import sys
+from urllib.parse import quote
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -167,6 +168,10 @@ def install_block(install: dict) -> str:
         if c.get("deeplink"):
             cmd += f" · [одной кнопкой]({c['deeplink']})"
         rows.append(f"| **{c['label']}** | {cmd} |")
+    server = {"name": MCP_NAME, "type": "http", "url": install["mcp"]["url"]}
+    params = quote(json.dumps(server, separators=(",", ":")), safe="")
+    link = "https://vscode.dev/redirect?url=" + quote("vscode:mcp/install?" + params, safe="")
+    rows.append(f"| **VS Code** | [Подключить MCP]({link}) |")
     ci = install["ci"]
     lines = [
         INSTALL_START,
@@ -246,6 +251,60 @@ def generate() -> dict[str, bytes]:
             out[f"plugins/layero-cursor/skills/{name}/{rel}"] = data
     out["plugins/layero-cursor/rules/layero.mdc"] = cursor_rule(skill["SKILL.md"])
     out["plugins/layero-cursor/assets/logo.svg"] = canon["logo"]
+
+    # Codex package format. Authentication is negotiated by the client,
+    # never place a fixed bearer token in the downloadable directory ZIP.
+    category = "Developer Tools"
+    out[".agents/plugins/marketplace.json"] = dump({
+        "name": MCP_NAME, "interface": {"displayName": "Layero"},
+        "plugins": [{
+            "name": MCP_NAME,
+            "source": {"source": "local", "path": "./plugins/layero-openai"},
+            "policy": {"installation": "AVAILABLE", "authentication": "ON_INSTALL"},
+            "category": category,
+        }],
+    })
+    interface = {
+        "displayName": "Layero", "developerName": "Layero", "category": category,
+        "shortDescription": "Deploy and manage cloud applications",
+        "longDescription": (
+            "Deploy websites, APIs and bots from a Git repository, publish static builds, "
+            "inspect logs and roll back releases. Search public documentation without signing in. "
+            "Connect your Layero account to manage your projects."
+        ),
+        "websiteURL": "https://layero.ru",
+        "supportURL": "https://docs.layero.ru/en/contacts/",
+        "privacyPolicyURL": "https://layero.ru/privacy",
+        "termsOfServiceURL": "https://layero.ru/terms",
+        "defaultPrompt": [
+            "Find the Layero docs on deploying a Python API.",
+            "List my Layero projects and show their deployment status.",
+            "Explain why my latest Layero build failed without making changes.",
+        ],
+        "brandColor": "#141413", "logo": "./assets/icon.png",
+        "composerIcon": "./assets/icon.png",
+    }
+    out["plugins/layero-openai/.codex-plugin/plugin.json"] = dump({
+        "name": MCP_NAME, "version": VERSION, "description": DESCRIPTION_EN,
+        **plugin_meta, "interface": interface,
+        "skills": "./skills/", "mcpServers": "./.mcp.json",
+    })
+    auth = {
+        "type": "mixed", "authorizationUrl": "https://app.layero.ru/oauth/authorize",
+        "tokenUrl": "https://api.layero.ru/oauth/token",
+        "registrationUrl": "https://api.layero.ru/oauth/register",
+        "client": {"mode": "dcr"},
+    }
+    out["plugins/layero-openai/.mcp.json"] = dump({
+        "mcpServers": {MCP_NAME: {
+            "url": url,
+            "extensions": {"com.openai": {"auth": auth}},
+        }},
+    })
+    out["plugins/layero-openai/assets/icon.png"] = (ROOT / "assets/icon.png").read_bytes()
+    for name, files in canon["skills"].items():
+        for rel, data in files.items():
+            out[f"plugins/layero-openai/skills/{name}/{rel}"] = data
 
     # Gemini CLI discovers the skills/ directory alongside the root manifest.
     out["gemini-extension.json"] = dump({

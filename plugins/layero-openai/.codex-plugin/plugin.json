@@ -1,0 +1,47 @@
+{
+  "name": "layero",
+  "version": "2.8.0",
+  "description": "Deploy websites and backend apps. Manage environments, domains, logs, rollbacks and Data API.",
+  "author": {
+    "name": "Layero",
+    "url": "https://layero.ru"
+  },
+  "homepage": "https://docs.layero.ru/agents/",
+  "repository": "https://github.com/LayeroInfra/layero-agents",
+  "license": "MIT",
+  "keywords": [
+    "deploy",
+    "hosting",
+    "cloud",
+    "fullstack",
+    "serverless",
+    "containers",
+    "postgresql",
+    "mcp",
+    "data-api",
+    "ssr",
+    "static-site",
+    "bots"
+  ],
+  "interface": {
+    "displayName": "Layero",
+    "developerName": "Layero",
+    "category": "Developer Tools",
+    "shortDescription": "Deploy and manage cloud applications",
+    "longDescription": "Deploy websites, APIs and bots from a Git repository, publish static builds, inspect logs and roll back releases. Search public documentation without signing in. Connect your Layero account to manage your projects.",
+    "websiteURL": "https://layero.ru",
+    "supportURL": "https://docs.layero.ru/en/contacts/",
+    "privacyPolicyURL": "https://layero.ru/privacy",
+    "termsOfServiceURL": "https://layero.ru/terms",
+    "defaultPrompt": [
+      "Find the Layero docs on deploying a Python API.",
+      "List my Layero projects and show their deployment status.",
+      "Explain why my latest Layero build failed without making changes."
+    ],
+    "brandColor": "#141413",
+    "logo": "./assets/icon.png",
+    "composerIcon": "./assets/icon.png"
+  },
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json"
+}

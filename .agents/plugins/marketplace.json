@@ -1,0 +1,20 @@
+{
+  "name": "layero",
+  "interface": {
+    "displayName": "Layero"
+  },
+  "plugins": [
+    {
+      "name": "layero",
+      "source": {
+        "source": "local",
+        "path": "./plugins/layero-openai"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}
