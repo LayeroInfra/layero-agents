@@ -1,2 +1,0 @@
-I authorize this MCPChannel listing maintainer claim:
-mcpchannel-claim=24464d26-7bc5-42b8-a4e1-889ec30c9b8e

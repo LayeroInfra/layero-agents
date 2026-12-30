@@ -166,6 +166,8 @@ GitHub (видны публичным репозиториям).
 | Claude Code marketplace | `claude plugin marketplace add LayeroInfra/layero-agents` → `layero@layero` | из этого репозитория |
 | Cursor marketplace | `.cursor-plugin/marketplace.json` этого репозитория | из этого репозитория |
 | Codex | [Каталог Layero](./.agents/plugins/marketplace.json) | Из этого репозитория |
+| MCP Channel | [Сервер](https://www.mcpchannel.ai/discover/layero) · [Навык](https://www.mcpchannel.ai/skills/layero) | Описание сервера и примеры обновляет подтверждённый издатель |
+| Awesome Skills | [Навык деплоя](https://www.awesomeskills.dev/en/skill/layero-agents-layero) | Из SKILL.md |
 | Agent-Skills.md | [Layero](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero) · [Правила](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero-content-rules) | Из папки skills |
 | Gemini CLI | [Расширение](./gemini-extension.json) | Из корня репозитория |
 | skills.sh | https://skills.sh/LayeroInfra/layero-agents | из этого репозитория |
