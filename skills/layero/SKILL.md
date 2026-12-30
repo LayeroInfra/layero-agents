@@ -1,16 +1,21 @@
 ---
 name: layero
-description: Deploy, publish or ship a site or an app to Layero and operate it afterwards — static sites, backend APIs, Telegram bots, queue workers, schedulers, your own Dockerfile; hosting with build servers in Russia. Use when the user asks to deploy/publish/ship/host and mentions Layero, when the directory contains .layero/project.json or layero.json, when asked to configure a Layero build (layero.json) or to keep an app running 24/7 on Layero, or for any question about a site or app hosted on Layero (status, logs, rollback, domains, env, resources, always-on, analytics, Data API).
+description: Deploy and manage websites, APIs, full-stack apps, bots and workers on Layero with Git, the CLI or MCP. Use when the user asks to deploy/publish/ship/host and mentions Layero, when the directory contains .layero/project.json or layero.json, when asked to configure a Layero build (layero.json) or to keep an app running 24/7 on Layero, or for any question about a site or app hosted on Layero (status, logs, rollback, domains, env, resources, always-on, analytics, Data API).
 ---
 
 # Layero
 
-Layero is a hosting and deployment platform (like Vercel) with build servers
-and delivery inside Russia. A project is connected to a repository or uploaded
-from a folder; the platform builds it and serves it at `<project>.layero.app`.
-There are custom domains, preview branches, apps with a server (they sleep
-when idle or run in the paid Always On mode), environment variables, analytics and Postgres databases with a Data API. Dashboard —
-`https://app.layero.ru`, documentation — `https://docs.layero.ru`.
+Layero is a cloud application platform. Deploy a repository or a local folder
+and use the URL returned by Layero. Projects support HTTPS, custom domains,
+branch previews, environment variables, analytics, PostgreSQL and Data API.
+
+Choose static hosting for built sites and browser games. Use the default
+on-demand runtime for HTTP APIs that can stop between requests. Polling bots,
+scheduled processes and queue workers that must keep running need paid
+Always On. Confirm the cost before enabling it. Both container modes require
+a response to `GET /` on `$PORT`. Keep persistent data outside the container.
+For runtime choices see https://docs.layero.ru/en/runtime/modes/.
+Hosting is in Russia. Dashboard: https://app.layero.ru. Docs: https://docs.layero.ru/en/.
 
 ## Three paths — pick by situation
 

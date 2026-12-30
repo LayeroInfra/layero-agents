@@ -19,30 +19,37 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
-VERSION = "2.7.1"
+VERSION = "2.8.0"
 MCP_NAME = "layero"
 OWNER = {"name": "Layero", "url": "https://layero.ru"}
 HOMEPAGE = "https://docs.layero.ru/agents/"
 REPOSITORY = "https://github.com/LayeroInfra/layero-agents"
-KEYWORDS = ["deploy", "deployment", "hosting", "static-site", "ssr", "russia", "mcp", "data-api"]
+KEYWORDS = [
+    "deploy", "hosting", "cloud", "fullstack", "serverless", "containers",
+    "postgresql", "mcp", "data-api", "ssr", "static-site", "bots",
+]
 
-DESCRIPTION_RU = (
-    "Деплой и эксплуатация сайтов и приложений на Layero — хостинге с серверами сборки в России: "
-    "API, боты и воркеры (засыпают при простое или «Всегда включено»), свой Dockerfile, "
-    "домены, переменные окружения, Data API. Навык и MCP-сервер."
-)
+# The registry limits the description to 100 characters. Plugin cards have
+# room for examples specific to the editor.
 DESCRIPTION_EN = (
-    "Deploy and operate sites and apps — backends, bots, workers — on Layero, hosting in Russia."
+    "Deploy websites and backend apps. Manage environments, domains, logs, rollbacks and Data API."
 )
-MARKETPLACE_DESCRIPTION_RU = (
-    "Официальный маркетплейс Layero. Layero — платформа хостинга и деплоя с серверами "
-    "сборки в России: репозиторий или папка → сайт или приложение (API, бот, воркер), домены, "
-    "превью-ветки, Data API."
+CLAUDE_DESCRIPTION = (
+    "Deploy and manage websites, APIs, bots and full-stack applications from Claude Code. "
+    "Connect repositories, configure environments, diagnose deployment failures and verify "
+    "live applications. Includes the official Layero skill and MCP server."
 )
-MARKETPLACE_DESCRIPTION_EN = (
-    "Official Layero marketplace: deploy and operate sites and apps (backends, bots, "
-    "workers) on hosting with build servers in Russia, straight from the editor."
+CURSOR_DESCRIPTION = (
+    "Deploy websites, APIs, bots and full-stack applications from Cursor. "
+    "Configure environments, inspect logs and manage deployments with Layero MCP."
 )
+CLAUDE_MARKETPLACE_DESCRIPTION = (
+    "Official Layero plugin for Claude Code. Deploy applications and troubleshoot builds with MCP."
+)
+CURSOR_MARKETPLACE_DESCRIPTION = (
+    "Official Layero plugin for Cursor. Deploy websites, APIs and full-stack apps from the editor."
+)
+
 TOKEN_HEADER_DESCRIPTION = (
     "Layero token for CI and headless clients, issued at https://app.layero.ru/settings/cli "
     "or with `npx layero@latest token create`. Optional: interactive clients sign in "
@@ -206,14 +213,14 @@ def generate() -> dict[str, bytes]:
     out[".claude-plugin/marketplace.json"] = dump({
         "name": "layero",
         "owner": OWNER,
-        "metadata": {"description": MARKETPLACE_DESCRIPTION_RU, "version": VERSION},
+        "metadata": {"description": CLAUDE_MARKETPLACE_DESCRIPTION, "version": VERSION},
         "plugins": [{
             "name": "layero", "source": "./plugins/layero",
-            "description": DESCRIPTION_RU, "version": VERSION, **plugin_meta,
+            "description": CLAUDE_DESCRIPTION, "version": VERSION, **plugin_meta,
         }],
     })
     out["plugins/layero/.claude-plugin/plugin.json"] = dump({
-        "name": "layero", "description": DESCRIPTION_RU, "version": VERSION, **plugin_meta,
+        "name": "layero", "description": CLAUDE_DESCRIPTION, "version": VERSION, **plugin_meta,
     })
     out["plugins/layero/.mcp.json"] = dump(mcp_with_token(mcp))
     for name, files in canon["skills"].items():
@@ -224,14 +231,14 @@ def generate() -> dict[str, bytes]:
     out[".cursor-plugin/marketplace.json"] = dump({
         "name": "layero",
         "owner": OWNER,
-        "metadata": {"description": MARKETPLACE_DESCRIPTION_EN, "version": VERSION},
+        "metadata": {"description": CURSOR_MARKETPLACE_DESCRIPTION, "version": VERSION},
         "plugins": [{
-            "name": "layero", "source": "./plugins/layero-cursor", "description": DESCRIPTION_EN,
+            "name": "layero", "source": "./plugins/layero-cursor", "description": CURSOR_DESCRIPTION,
         }],
     })
     out["plugins/layero-cursor/.cursor-plugin/plugin.json"] = dump({
         "name": "layero", "displayName": "Layero", "version": VERSION,
-        "description": DESCRIPTION_EN, **plugin_meta, "logo": "assets/logo.svg",
+        "description": CURSOR_DESCRIPTION, **plugin_meta, "logo": "assets/logo.svg",
     })
     out["plugins/layero-cursor/mcp.json"] = dump(mcp_for_cursor(mcp))
     for name, files in canon["skills"].items():

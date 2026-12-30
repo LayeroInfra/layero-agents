@@ -5,14 +5,14 @@
     "url": "https://layero.ru"
   },
   "metadata": {
-    "description": "Official Layero marketplace: deploy and operate sites and apps (backends, bots, workers) on hosting with build servers in Russia, straight from the editor.",
-    "version": "2.7.1"
+    "description": "Official Layero plugin for Cursor. Deploy websites, APIs and full-stack apps from the editor.",
+    "version": "2.8.0"
   },
   "plugins": [
     {
       "name": "layero",
       "source": "./plugins/layero-cursor",
-      "description": "Deploy and operate sites and apps — backends, bots, workers — on Layero, hosting in Russia."
+      "description": "Deploy websites, APIs, bots and full-stack applications from Cursor. Configure environments, inspect logs and manage deployments with Layero MCP."
     }
   ]
 }

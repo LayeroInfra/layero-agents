@@ -1,8 +1,8 @@
 {
   "name": "layero",
   "displayName": "Layero",
-  "version": "2.7.1",
-  "description": "Deploy and operate sites and apps — backends, bots, workers — on Layero, hosting in Russia.",
+  "version": "2.8.0",
+  "description": "Deploy websites, APIs, bots and full-stack applications from Cursor. Configure environments, inspect logs and manage deployments with Layero MCP.",
   "author": {
     "name": "Layero",
     "url": "https://layero.ru"
@@ -12,13 +12,17 @@
   "license": "MIT",
   "keywords": [
     "deploy",
-    "deployment",
     "hosting",
-    "static-site",
-    "ssr",
-    "russia",
+    "cloud",
+    "fullstack",
+    "serverless",
+    "containers",
+    "postgresql",
     "mcp",
-    "data-api"
+    "data-api",
+    "ssr",
+    "static-site",
+    "bots"
   ],
   "logo": "assets/logo.svg"
 }

@@ -1,7 +1,7 @@
 {
   "name": "layero",
-  "description": "Деплой и эксплуатация сайтов и приложений на Layero — хостинге с серверами сборки в России: API, боты и воркеры (засыпают при простое или «Всегда включено»), свой Dockerfile, домены, переменные окружения, Data API. Навык и MCP-сервер.",
-  "version": "2.7.1",
+  "description": "Deploy and manage websites, APIs, bots and full-stack applications from Claude Code. Connect repositories, configure environments, diagnose deployment failures and verify live applications. Includes the official Layero skill and MCP server.",
+  "version": "2.8.0",
   "author": {
     "name": "Layero",
     "url": "https://layero.ru"
@@ -11,12 +11,16 @@
   "license": "MIT",
   "keywords": [
     "deploy",
-    "deployment",
     "hosting",
-    "static-site",
-    "ssr",
-    "russia",
+    "cloud",
+    "fullstack",
+    "serverless",
+    "containers",
+    "postgresql",
     "mcp",
-    "data-api"
+    "data-api",
+    "ssr",
+    "static-site",
+    "bots"
   ]
 }

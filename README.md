@@ -2,11 +2,10 @@
 
 **[English](#english)** · Русский
 
-> **Layero** — платформа хостинга и деплоя с серверами сборки в России.
-> Репозиторий или папка с кодом → сайт на `<проект>.layero.app`; кастомные
-> домены, превью-ветки, приложения с сервером (засыпают при простое или
-> работают в режиме «Всегда включено» — боты, воркеры, планировщики), базы
-> Postgres с Data API.
+> **Layero** — облачная платформа для сайтов, API, ботов и приложений.
+> Подключите репозиторий или загрузите папку с кодом. Приложение может
+> засыпать при простое или работать круглосуточно в платном режиме
+> «Всегда включено». Для данных есть PostgreSQL и Data API.
 
 🌐 Сайт: <https://layero.ru> · 📚 Документация: <https://docs.layero.ru/agents/> · 📦 npm: <https://www.npmjs.com/package/layero>
 
@@ -121,6 +120,9 @@ make check   # убедиться, что всё совпадает
 | Статус платформы | https://status.layero.app |
 | MCP-сервер | https://mcp.layero.ru/mcp |
 | Чат в Telegram | https://t.me/layero_ru |
+| Канал Layero | https://t.me/layero |
+| Хабр Карьера | https://career.habr.com/companies/layero |
+| Wikidata | https://www.wikidata.org/wiki/Q140078300 |
 | Product Radar | https://productradar.ru/product/layero/ |
 
 ### Код
@@ -150,7 +152,7 @@ GitHub (видны публичным репозиториям).
 | Claude Code marketplace | `claude plugin marketplace add LayeroInfra/layero-agents` → `layero@layero` | из этого репозитория |
 | Cursor marketplace | `.cursor-plugin/marketplace.json` этого репозитория | из этого репозитория |
 | skills.sh | https://skills.sh/LayeroInfra/layero-agents | из этого репозитория |
-| Smithery | https://smithery.ai/servers/borisowvalia/layero | **руками**: `npx @smithery/cli mcp publish https://mcp.layero.ru/mcp -n borisowvalia/layero`, описание в Settings |
+| Smithery | Карточка `borisowvalia/layero` временно недоступна | Проверить адрес в кабинете перед обновлением |
 | Glama | https://glama.ai/mcp/connectors/ru.layero/layero | из реестра MCP; владение подтверждено файлом https://mcp.layero.ru/.well-known/glama.json (отдаёт код MCP, не убирать). Старый дубликат `ru.layero.mcp/layero` помечен deprecated; его владение держит TXT-запись `_glama-claim.mcp.layero.ru` в зоне `layero.ru` (YC DNS) |
 | cursor.directory | https://cursor.directory/plugins/layero | **руками** на `/plugins/layero/edit` |
 | mcp.so | заявка https://github.com/chatmcp/mcpso/issues/4219 | по заявке |
@@ -160,11 +162,10 @@ GitHub (видны публичным репозиториям).
 
 ## English
 
-**Layero** is a hosting and deployment platform whose build servers sit
-inside Russia: connect a repository or ship a directory, get a site at
-`<project>.layero.app`, plus custom domains, branch previews, apps with a
-server (they sleep when idle or run in the Always On mode — bots, workers,
-schedulers) and Postgres databases with a Data API.
+**Layero** is a cloud application platform for websites, APIs, bots and
+full-stack apps. Deploy from a repository or a local folder. Choose static
+hosting, on-demand applications or paid Always On containers. Use PostgreSQL
+and Data API for persistent data.
 
 This repository is the **canonical source** for how AI agents work with
 Layero: one skill (`skills/layero`), one MCP connection spec (`mcp.json`) and
