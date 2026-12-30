@@ -247,6 +247,16 @@ def generate() -> dict[str, bytes]:
     out["plugins/layero-cursor/rules/layero.mdc"] = cursor_rule(skill["SKILL.md"])
     out["plugins/layero-cursor/assets/logo.svg"] = canon["logo"]
 
+    # Gemini CLI discovers the skills/ directory alongside the root manifest.
+    out["gemini-extension.json"] = dump({
+        "name": MCP_NAME, "version": VERSION,
+        "description": (
+            "Deploy websites, APIs and bots on Layero. Inspect logs, troubleshoot builds "
+            "and manage domains from Gemini CLI."
+        ),
+        "mcpServers": mcp["mcpServers"],
+    })
+
     # Реестр MCP
     out["server.json"] = dump({
         "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",

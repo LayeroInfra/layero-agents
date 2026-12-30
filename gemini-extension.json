@@ -1,0 +1,11 @@
+{
+  "name": "layero",
+  "version": "2.8.0",
+  "description": "Deploy websites, APIs and bots on Layero. Inspect logs, troubleshoot builds and manage domains from Gemini CLI.",
+  "mcpServers": {
+    "layero": {
+      "type": "http",
+      "url": "https://mcp.layero.ru/mcp"
+    }
+  }
+}

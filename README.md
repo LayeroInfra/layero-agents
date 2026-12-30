@@ -36,7 +36,11 @@ LAYERO_TOKEN=… npx layero@latest deploy --project <slug> --json --yes
 ```
 <!-- install:end -->
 
-Три канала, выбирайте по клиенту:
+**Gemini CLI.** Команда `gemini extensions install https://github.com/LayeroInfra/layero-agents`
+устанавливает расширение с MCP и навыками. Если вы уже настроили MCP вручную,
+проверьте подключение командой `gemini mcp list` перед установкой.
+
+Другие способы подключения:
 
 1. **Навык** — `npx skills add LayeroInfra/layero-agents` ставит `skills/layero`
    в любой агент, понимающий стандарт Agent Skills (`.agents/skills`).
@@ -85,6 +89,7 @@ check-surfaces.py                 — гейт: сгенерированное =
 plugins/layero/                   — плагин Claude Code: .mcp.json + навык (генерируется)
 .cursor-plugin/marketplace.json   — маркетплейс Cursor                (генерируется)
 plugins/layero-cursor/            — плагин Cursor: mcp.json, правило, навык, логотип (генерируется)
+gemini-extension.json             — расширение Gemini CLI (генерируется)
 server.json                       — запись в реестре MCP как ru.layero/layero (генерируется)
 .mcp.json                         — подключение из корня для Claude Code (генерируется)
 ```
@@ -151,6 +156,7 @@ GitHub (видны публичным репозиториям).
 | Официальный реестр MCP | `ru.layero/layero` — https://registry.modelcontextprotocol.io/v0.1/servers?search=ru.layero | `mcp-publisher publish` из `mcp/` (бамп версии обязателен) |
 | Claude Code marketplace | `claude plugin marketplace add LayeroInfra/layero-agents` → `layero@layero` | из этого репозитория |
 | Cursor marketplace | `.cursor-plugin/marketplace.json` этого репозитория | из этого репозитория |
+| Gemini CLI | [Расширение](./gemini-extension.json) | Из корня репозитория |
 | skills.sh | https://skills.sh/LayeroInfra/layero-agents | из этого репозитория |
 | Smithery | Карточка `borisowvalia/layero` временно недоступна | Проверить адрес в кабинете перед обновлением |
 | Glama | https://glama.ai/mcp/connectors/ru.layero/layero | из реестра MCP; владение подтверждено файлом https://mcp.layero.ru/.well-known/glama.json (отдаёт код MCP, не убирать). Старый дубликат `ru.layero.mcp/layero` помечен deprecated; его владение держит TXT-запись `_glama-claim.mcp.layero.ru` в зоне `layero.ru` (YC DNS) |
@@ -174,6 +180,10 @@ Claude Code and Cursor plugins, the MCP registry record, the install block
 above — is generated from the canon and checked by a gate.
 
 ### Install
+
+For Gemini CLI, run `gemini extensions install https://github.com/LayeroInfra/layero-agents`.
+Run `gemini mcp list` to check the connection. Skip the separate MCP setup
+if you already installed the extension.
 
 Commands per client are in the table above (`agents-install.json`). Three
 channels:
