@@ -121,10 +121,7 @@ make check   # убедиться, что всё совпадает
 
 ## Где Layero представлен
 
-Единый список внешних адресов. Меняется здесь; каталоги, которые не
-обновляются из репозитория сами, помечены — их правят руками после
-каждого релиза (гейт `frontend/landing/check-published-claims.py` в `core`
-ловит устаревшие обещания).
+Публичные страницы Layero и способы обновить их после релиза.
 
 ### Продукт
 
@@ -140,6 +137,7 @@ make check   # убедиться, что всё совпадает
 | Хабр Карьера | https://career.habr.com/companies/layero |
 | Wikidata | https://www.wikidata.org/wiki/Q140078300 |
 | Product Radar | https://productradar.ru/product/layero/ |
+| Product Hunt | https://www.producthunt.com/products/layero |
 
 ### Код
 
@@ -173,9 +171,9 @@ GitHub (видны публичным репозиториям).
 | skills.sh | https://skills.sh/LayeroInfra/layero-agents | из этого репозитория |
 | Smithery | Карточка `borisowvalia/layero` временно недоступна | Проверить адрес в кабинете перед обновлением |
 | Glama | https://glama.ai/mcp/connectors/ru.layero/layero | из реестра MCP; владение подтверждено файлом https://mcp.layero.ru/.well-known/glama.json (отдаёт код MCP, не убирать). Старый дубликат `ru.layero.mcp/layero` помечен deprecated; его владение держит TXT-запись `_glama-claim.mcp.layero.ru` в зоне `layero.ru` (YC DNS) |
-| cursor.directory | https://cursor.directory/plugins/layero | **руками** на `/plugins/layero/edit` |
+| Grok Build Directory (cursor.directory) | https://grok-build.directory/plugins/layero | **руками** на `/plugins/layero/edit` |
 | mcp.so | заявка https://github.com/chatmcp/mcpso/issues/4219 | по заявке |
-| PulseMCP | берёт из реестра MCP | автоматически |
+| PulseMCP | Карточку Layero пока не нашли | Проверить импорт из реестра MCP |
 
 ---
 
