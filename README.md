@@ -138,6 +138,7 @@ make check   # убедиться, что всё совпадает
 | Wikidata | https://www.wikidata.org/wiki/Q140078300 |
 | Product Radar | https://productradar.ru/product/layero/ |
 | Product Hunt | https://www.producthunt.com/products/layero |
+| Crunchbase | https://www.crunchbase.com/organization/layero-cf1f |
 
 ### Код
 
@@ -167,6 +168,9 @@ GitHub (видны публичным репозиториям).
 | Cursor marketplace | `.cursor-plugin/marketplace.json` этого репозитория | из этого репозитория |
 | Codex | [Каталог Layero](./.agents/plugins/marketplace.json) | Из этого репозитория |
 | MCP Channel | [Сервер](https://www.mcpchannel.ai/discover/layero) · [Навык](https://www.mcpchannel.ai/skills/layero) | Описание сервера и примеры обновляет подтверждённый издатель |
+| Awesome MCP Servers | [Layero в разделе Cloud Service](https://mcpservers.org/servers/docs-layero-ru-en-agents) | На странице сервера можно запросить обновление документации |
+| Context7 | [Руководства и примеры кода](https://context7.com/layeroinfra/layero-docs) | Источник — [английская документация](https://docs.layero.ru/en/). Настройки в [context7.json](https://github.com/LayeroInfra/layero-docs/blob/main/context7.json) |
+| DeepWiki | [CLI](https://deepwiki.com/LayeroInfra/cli) · [Навыки и MCP](https://deepwiki.com/LayeroInfra/layero-agents) · [Примеры](https://deepwiki.com/LayeroInfra/examples) | Сервис строит справочники по открытым репозиториям. У каждой версии указан исходный коммит |
 | Awesome Skills | [Навык деплоя](https://www.awesomeskills.dev/en/skill/layero-agents-layero) | Из SKILL.md |
 | Agent-Skills.md | [Layero](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero) · [Правила](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero-content-rules) | Из папки skills |
 | Gemini CLI | [Расширение](./gemini-extension.json) | Из корня репозитория |
