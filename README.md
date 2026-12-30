@@ -170,7 +170,7 @@ GitHub (видны публичным репозиториям).
 | Awesome Skills | [Навык деплоя](https://www.awesomeskills.dev/en/skill/layero-agents-layero) | Из SKILL.md |
 | Agent-Skills.md | [Layero](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero) · [Правила](https://agent-skills.md/skills/LayeroInfra/layero-agents/layero-content-rules) | Из папки skills |
 | Gemini CLI | [Расширение](./gemini-extension.json) | Из корня репозитория |
-| skills.sh | https://skills.sh/LayeroInfra/layero-agents | из этого репозитория |
+| skills.sh | https://skills.sh/LayeroInfra/layero-agents | Описания разделов в `skills.sh.json`, тексты в `skills/` |
 | Smithery | Карточка `borisowvalia/layero` временно недоступна | Проверить адрес в кабинете перед обновлением |
 | Glama | https://glama.ai/mcp/connectors/ru.layero/layero | из реестра MCP; владение подтверждено файлом https://mcp.layero.ru/.well-known/glama.json (отдаёт код MCP, не убирать). Старый дубликат `ru.layero.mcp/layero` помечен deprecated; его владение держит TXT-запись `_glama-claim.mcp.layero.ru` в зоне `layero.ru` (YC DNS) |
 | Grok Build Directory (cursor.directory) | https://grok-build.directory/plugins/layero | **руками** на `/plugins/layero/edit` |

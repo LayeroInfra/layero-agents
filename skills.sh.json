@@ -1,0 +1,15 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Deploy and manage applications on Layero",
+      "description": "Publish websites, APIs and bots from Git or a local folder. Choose a runtime, connect PostgreSQL, inspect logs and verify the live result.",
+      "skills": ["layero"]
+    },
+    {
+      "title": "Review a site before launch",
+      "description": "Check forms, sign-in pages, payments and redirects against Layero’s anti-phishing rules.",
+      "skills": ["layero-content-rules"]
+    }
+  ]
+}
